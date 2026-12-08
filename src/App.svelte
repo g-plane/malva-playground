@@ -19,16 +19,16 @@
   let inputCode = $state(
     shared.inputCode ??
       localStorage.getItem(STORAGE_KEY_CODE) ??
-      '.container>button{outline:none}'
+      '.container>button{outline:none}',
   )
   let configJSON = $state(
     shared.config ??
       localStorage.getItem(STORAGE_KEY_CONFIG) ??
-      JSON.stringify({ printWidth: 80 }, null, 2)
+      JSON.stringify({ printWidth: 80 }, null, 2),
   )
   let syntax = $state(
     shared.syntax ?? localStorage.getItem(STORAGE_KEY_SYNTAX) ??
-      'css'
+      'css',
   )
 
   let config: MalvaConfig = $state({})
@@ -45,33 +45,33 @@
       config = JSON.parse(configJSON)
     } catch (error) {
       outputCode = `/* ${error} */`
+    }
+  })
+
+  $effect(() => {
+    try {
+      outputCode = format(inputCode, syntax, config)
+    } catch (error) {
+      outputCode = `/* ${error} */`
+    }
+  })
+
+  onMount(async () => {
+    format = await loadWasm('https://malva.netlify.app/standalone_wasm.js')
+  })
+
+  function handleShare() {
+    share({ inputCode, config: configJSON, syntax })
   }
-})
 
-$effect(() => {
-  try {
-    outputCode = format(inputCode, syntax, config)
-  } catch (error) {
-    outputCode = `/* ${error} */`
+  function handleViewAST() {
+    const url = new URL('https://raffia-play.vercel.app/')
+    url.searchParams.set('code', encodeString(inputCode))
+    url.searchParams.set('syntax', syntax)
+    window.open(url, '_blank', 'noopener noreferrer')
   }
-})
 
-onMount(async () => {
-  format = await loadWasm('https://malva.netlify.app/standalone_wasm.js')
-})
-
-function handleShare() {
-  share({ inputCode, config: configJSON, syntax })
-}
-
-function handleViewAST() {
-  const url = new URL('https://raffia-play.vercel.app/')
-  url.searchParams.set('code', encodeString(inputCode))
-  url.searchParams.set('syntax', syntax)
-  window.open(url, '_blank', 'noopener noreferrer')
-}
-
-let showOptions = $state(false)
+  let showOptions = $state(false)
 </script>
 
 <Header

@@ -26,7 +26,7 @@
       }
     })
 
-    monaco.languages.json.jsonDefaults.setDiagnosticsOptions({
+    monaco.json.jsonDefaults.setDiagnosticsOptions({
       enableSchemaRequest: true,
       schemas: [
         {

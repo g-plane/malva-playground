@@ -3,29 +3,29 @@ import { mount } from 'svelte'
 import App from './App.svelte'
 
 self.MonacoEnvironment = {
-  async getWorker(_, label) {
+  getWorker(_, label) {
     switch (label) {
       case 'css':
       case 'scss':
       case 'sass':
       case 'less': {
-        const cssWorker = await import(
-          'monaco-editor/esm/vs/language/css/css.worker?worker'
+        return new Worker(
+          new URL('monaco-editor/language/css/css.worker.js', import.meta.url),
+          { type: 'module' },
         )
-        return new cssWorker.default()
       }
       case 'json':
       case 'jsonc': {
-        const jsonWorker = await import(
-          'monaco-editor/esm/vs/language/json/json.worker?worker'
+        return new Worker(
+          new URL('monaco-editor/language/json/json.worker.js', import.meta.url),
+          { type: 'module' },
         )
-        return new jsonWorker.default()
       }
       default: {
-        const editorWorker = await import(
-          'monaco-editor/esm/vs/editor/editor.worker?worker'
+        return new Worker(
+          new URL('monaco-editor/editor/editor.worker.js', import.meta.url),
+          { type: 'module' },
         )
-        return new editorWorker.default()
       }
     }
   },

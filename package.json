@@ -14,20 +14,19 @@
     "check": "svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "@unocss/reset": "^0.64.0",
-    "js-base64": "^3.7.7",
-    "monaco-editor": "^0.52.0",
-    "pako": "^2.1.0"
+    "@unocss/reset": "^66.14.0",
+    "js-base64": "^3.9.8",
+    "monaco-editor": "^0.58.0",
+    "pako": "^3.0.3"
   },
   "devDependencies": {
-    "@gplane/tsconfig": "^6.2.0",
-    "@sveltejs/vite-plugin-svelte": "^4.0.0",
-    "@types/pako": "^2.0.3",
-    "dprint": "^0.47.5",
-    "svelte": "^5.1.11",
-    "svelte-check": "^4.0.5",
-    "tslib": "^2.8.1",
-    "typescript": "^5.6.3",
-    "vite": "^5.4.10"
+    "@gplane/tsconfig": "^6.4.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "dprint": "^0.66.2",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "tslib": "^2.9.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1"
   }
 }

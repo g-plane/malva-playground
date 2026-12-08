@@ -35,9 +35,9 @@
   }
 
   onMount(() => {
-    monaco.languages.css.cssDefaults.setModeConfiguration(cssModeConfiguration)
-    monaco.languages.css.scssDefaults.setModeConfiguration(cssModeConfiguration)
-    monaco.languages.css.lessDefaults.setModeConfiguration(cssModeConfiguration)
+    monaco.css.cssDefaults.setModeConfiguration(cssModeConfiguration)
+    monaco.css.scssDefaults.setModeConfiguration(cssModeConfiguration)
+    monaco.css.lessDefaults.setModeConfiguration(cssModeConfiguration)
 
     editor = monaco.editor.create(el, {
       ...sharedOptions,
