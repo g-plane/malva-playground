@@ -1,8 +1,8 @@
 # Malva Playground
 
-Playground for trying [Malva](https://github.com/g-plane/malva) online.
+*Deprecation Notice: This playground is deprecated. Please use [dprint playground](https://dprint.dev/playground#plugin/malva).*
 
-[Try it now.](http://raffia-play.vercel.app/)
+Playground for trying [Malva](https://github.com/g-plane/malva) online.
 
 ## Usage
 
